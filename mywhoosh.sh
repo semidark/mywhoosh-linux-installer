@@ -135,8 +135,10 @@ stop_stale() {
 # monitors.xml is never modified and color-mode / rgb-range / underscanning are
 # preserved. Opt out with MYWHOOSH_NO_DISPLAY_UNSCALE=1.
 ensure_session_bus() {
-    if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" && -S "/run/user/$(id -u)/bus" ]]; then
-        export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
+    local uid
+    uid=$(id -u)
+    if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" && -S "/run/user/$uid/bus" ]]; then
+        export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus"
     fi
 }
 
